@@ -4,11 +4,290 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>€TEN (€10) — Ecosystem 123</title>
+    <!-- Подключаем style.css, если он есть -->
     <link rel="stylesheet" href="style.css">
     <style>
-        .token-hero { text-align: center; padding: 80px 20px 40px; }
-        .token-hero img { max-width: 180px; margin-bottom: 24px; border-radius: 50%; border: 2px solid var(--neon); box-shadow: 0 0 40px var(--shadow); }
+        /* Встроенные стили и переменные — работают даже без style.css */
+        :root {
+            --bg: #0a0e27;
+            --neon: #00f0ff;
+            --neon-pink: #ff00e5;
+            --neon-gold: #ffd700;
+            --text: #e0e6ff;
+            --muted: #8a94c8;
+            --border: #1e2350;
+            --green: #2ecc40;
+            --card-bg: rgba(26, 30, 65, 0.4);
+            --header-bg: rgba(10, 14, 39, 0.8);
+            --marquee-bg: rgba(0, 240, 255, 0.05);
+            --shadow: rgba(0, 240, 255, 0.15);
+        }
+        body.light-theme {
+            --bg: #f0f4ff;
+            --neon: #0066cc;
+            --neon-pink: #cc0066;
+            --neon-gold: #b8860b;
+            --text: #1a1e2e;
+            --muted: #4a5578;
+            --border: #c0c8e0;
+            --green: #1e7a2e;
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --header-bg: rgba(240, 244, 255, 0.9);
+            --marquee-bg: rgba(0, 102, 204, 0.05);
+            --shadow: rgba(0, 102, 204, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            transition: background 0.4s, color 0.4s;
+            padding-top: 0;
+        }
+
+        /* Бегущие строки */
+        .marquee-top, .marquee-bottom {
+            width: 100%; overflow: hidden; white-space: nowrap;
+            background: var(--marquee-bg);
+            border-bottom: 1px solid var(--neon);
+            padding: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px; color: var(--neon);
+            transition: background 0.4s, border-color 0.4s;
+        }
+        .marquee-bottom {
+            border-top: 1px solid var(--neon-pink);
+            border-bottom: none;
+            color: var(--neon-pink);
+            background: rgba(255, 0, 229, 0.05);
+        }
+        .marquee-content { display: inline-block; animation: scroll 25s linear infinite; }
+        .marquee-content.reverse { animation: scroll-reverse 25s linear infinite; }
+        .marquee-content span { margin: 0 30px; font-weight: 600; letter-spacing: 1px; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        @keyframes scroll-reverse { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+        /* Шапка */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 40px;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 100;
+            transition: background 0.4s, border-color 0.4s;
+        }
+        .logo { font-size: 24px; font-weight: 700; letter-spacing: 2px; }
+        .neon-text { color: var(--neon); text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon); }
+        nav a {
+            color: var(--muted); text-decoration: none; margin-left: 15px;
+            font-size: 13px; transition: color 0.3s, text-shadow 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--neon); text-shadow: 0 0 8px var(--neon); }
+        .theme-btn {
+            background: transparent; border: 1px solid var(--border);
+            border-radius: 50%; width: 40px; height: 40px;
+            font-size: 18px; cursor: pointer;
+            transition: all 0.3s; display: flex; align-items: center; justify-content: center;
+            color: var(--text);
+        }
+        .theme-btn:hover { border-color: var(--neon); box-shadow: 0 0 10px var(--shadow); transform: scale(1.1); }
+
+        /* Главный блок токена */
+        .token-hero { text-align: center; padding: 60px 20px 40px; }
+        .token-hero img {
+            max-width: 180px; margin-bottom: 24px;
+            border-radius: 50%; border: 2px solid var(--neon);
+            box-shadow: 0 0 40px var(--shadow);
+        }
         .token-hero h1 { font-size: 48px; margin-bottom: 8px; }
         .token-hero .ticker { font-size: 24px; color: var(--neon-gold); margin-bottom: 16px; }
-        .token-hero .network { display: inline-block; padding: 6px 16px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon); border-radius: 20px; font-size: 14px; color: var(--neon); margin-bottom: 24px; }
-        .token-he
+        .token-hero .network {
+            display: inline-block; padding: 6px 16px;
+            background: rgba(0, 240, 255, 0.1); border: 1px solid var(--neon);
+            border-radius: 20px; font-size: 14px; color: var(--neon); margin-bottom: 24px;
+        }
+        .token-hero .desc {
+            max-width: 700px; margin: 0 auto 40px;
+            color: var(--muted); line-height: 1.8;
+        }
+
+        /* Детали токена */
+        .token-details { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        .detail-block {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 20px; padding: 30px; margin-bottom: 24px;
+            transition: background 0.4s, border-color 0.4s;
+        }
+        .detail-block h2 { color: var(--neon-gold); margin-bottom: 20px; font-size: 22px; }
+        .detail-block table { width: 100%; border-collapse: collapse; }
+        .detail-block th, .detail-block td {
+            text-align: left; padding: 10px; border-bottom: 1px solid var(--border);
+        }
+        .detail-block th { color: var(--neon); font-size: 14px; }
+        .detail-block td { color: var(--text); font-size: 14px; }
+
+        /* Контракт */
+        .contract-box {
+            background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.15);
+            border-radius: 12px; padding: 16px; margin: 20px 0;
+            text-align: center; font-family: 'Courier New', monospace;
+            font-size: 12px; color: var(--muted); word-break: break-all;
+        }
+        .contract-box .addr { color: var(--neon-gold); }
+
+        /* Кнопки */
+        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 24px 0; }
+        .btn-neon {
+            display: inline-block; padding: 12px 24px; background: transparent;
+            border: 1px solid var(--neon); color: var(--neon);
+            text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .btn-neon:hover { background: var(--neon); color: var(--bg); box-shadow: 0 0 20px var(--neon); }
+        .btn-gold { border-color: var(--neon-gold); color: var(--neon-gold); }
+        .btn-gold:hover { background: var(--neon-gold); color: var(--bg); box-shadow: 0 0 20px var(--neon-gold); }
+
+        .back-link {
+            display: inline-block; margin: 40px 0;
+            color: var(--neon-gold); text-decoration: none; font-weight: 500;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        footer {
+            text-align: center; padding: 40px; color: var(--muted);
+            font-size: 12px; border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 800px) {
+            header { flex-wrap: wrap; gap: 10px; padding: 15px 20px; }
+            nav a { margin-left: 10px; font-size: 12px; }
+            .token-hero h1 { font-size: 32px; }
+            .detail-block { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Бегущая строка -->
+    <div class="marquee-top">
+        <div class="marquee-content">
+            <span>⚡ ECOSYSTEM 123</span> <span>€TEN (€10)</span> <span>ETHEREUM</span> <span>ERC-20</span> <span>RWA</span> <span>SWIFT</span> <span>SEPA</span> <span>VISA</span> <span>MASTERCARD</span>
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo">🌐 ECOSYSTEM <span class="neon-text">123</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="swap.html">Swaps</a>
+            <a href="rwa.html">RWA</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="stocks.html">Stocks</a>
+            <a href="eco-exit.html">Eco Exit</a>
+            <a href="fintech.html">Fintech</a>
+            <a href="swift-sepa.html">SWIFT/SEPA</a>
+            <a href="ten.html" class="active">€TEN</a>
+        </nav>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <section class="token-hero">
+            <!-- Если картинки нет, она скроется, но страница не сломается -->
+            <img src="assets/ten-logo.png" alt="€TEN Logo" onerror="this.style.display='none'">
+            <h1>€TEN <span class="neon-text">(€10)</span></h1>
+            <div class="ticker">$0.0104</div>
+            <div class="network">Ethereum • ERC-20</div>
+            <p class="desc">
+                TEN — the Ethereum gateway of Ecosystem 123. ERC-20. Connect Solana, BSC & ETH. 
+                Use for RWA funding, swaps & cross-chain settlements. Deflationary burn (0.5% per tx). 
+                Multisig secured. Audited. The entry point to the infinite network.
+            </p>
+
+            <div class="contract-box">
+                📜 Contract: <span class="addr">0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030</span>
+                <button onclick="navigator.clipboard.writeText('0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030')" class="btn-neon" style="font-size:12px; padding:4px 12px; margin-left:8px;">📋 Copy</button>
+            </div>
+
+            <div class="btn-group">
+                <a href="https://app.uniswap.org/#/swap?outputCurrency=0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon">🦄 Buy on Uniswap →</a>
+                <a href="https://opensea.io/token/ethereum/0x8aa3b802a341b91fdfae3b51e1810a0f38b52030" target="_blank" class="btn-neon btn-gold">🌊 OpenSea →</a>
+                <a href="https://arkm.com/explorer/token/ethereum/0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon btn-gold">🔍 Arkham →</a>
+            </div>
+        </section>
+
+        <section class="token-details">
+            <!-- Токеномика -->
+            <div class="detail-block">
+                <h2>📊 Tokenomics</h2>
+                <table>
+                    <thead>
+                        <tr><th>Category</th><th>Share</th><th>Amount</th><th>Purpose</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>PinkSale Presale</td><td>40%</td><td>4,000,000</td><td>Fundraising</td></tr>
+                        <tr><td>Liquidity (Uniswap)</td><td>30%</td><td>3,000,000</td><td>12-month lock</td></tr>
+                        <tr><td>Ecosystem Vault</td><td>15%</td><td>1,500,000</td><td>Bridge reserve</td></tr>
+                        <tr><td>Marketing & CEX</td><td>10%</td><td>1,000,000</td><td>Listings, ads</td></tr>
+                        <tr><td>Team & Dev</td><td>5%</td><td>500,000</td><td>Vesting: 6+12 mo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Детали токена -->
+            <div class="detail-block">
+                <h2>📋 Token Details</h2>
+                <table>
+                    <tbody>
+                        <tr><td><strong>Name</strong></td><td>Ten</td></tr>
+                        <tr><td><strong>Ticker</strong></td><td>€TEN (€10)</td></tr>
+                        <tr><td><strong>Network</strong></td><td>Ethereum (ERC-20)</td></tr>
+                        <tr><td><strong>Total Supply</strong></td><td>100,000,000,000,000 (100T)</td></tr>
+                        <tr><td><strong>Holders</strong></td><td>9</td></tr>
+                        <tr><td><strong>Price</strong></td><td>$0.0104</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Ссылки -->
+            <div class="detail-block">
+                <h2>🔗 Links</h2>
+                <div class="btn-group">
+                    <a href="https://app.uniswap.org/#/swap?outputCurrency=0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon">Uniswap</a>
+                    <a href="https://opensea.io/token/ethereum/0x8aa3b802a341b91fdfae3b51e1810a0f38b52030" target="_blank" class="btn-neon btn-gold">OpenSea</a>
+                    <a href="https://arkm.com/explorer/token/ethereum/0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon btn-gold">Arkham</a>
+                    <a href="https://etherscan.io/token/0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon">Etherscan</a>
+                </div>
+            </div>
+
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Ecosystem 123. All links lead to real platforms.</p>
+    </footer>
+
+    <script>
+        // Переключатель день/ночь
+        const toggleBtn = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            toggleBtn.textContent = '☀️';
+        }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            const isLight = document.body.classList.contains('light-theme');
+            toggleBtn.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
