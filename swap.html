@@ -2,24 +2,75 @@
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swaps — Ecosystem 123</title><link rel="stylesheet" href="style.css"></head>
 <body>
+    <div class="marquee-top"><div class="marquee-content"><span>SWAPS</span><span>JUPITER (SOLANA)</span><span>PANCAKESWAP (BSC)</span><span>UNISWAP (ETH)</span><span>ECOSYSTEM 123</span></div></div>
     <header>
         <div class="logo">🌐 ECOSYSTEM <span class="neon-text">123</span></div>
         <nav>
-            <a href="index.html">Home</a><a href="swap.html" class="active">Swaps</a><a href="rwa.html">RWA</a>
+            <a href="index.html">Home</a><a href="swaps.html" class="active">Swaps</a><a href="rwa.html">RWA</a>
             <a href="marketplace.html">Marketplace</a><a href="stocks.html">Stocks</a>
             <a href="eco-exit.html">Eco Exit</a><a href="fintech.html">Fintech</a>
             <a href="swift-sepa.html">SWIFT/SEPA</a><a href="ten.html">€TEN</a>
         </nav>
         <button id="theme-toggle" class="theme-btn">🌙</button>
     </header>
-    <main class="hero">
+
+    <main class="hero" style="min-height: auto; padding: 60px 20px 20px;">
         <h1>🔄 <span class="neon-text">Swaps</span></h1>
-        <p class="subtitle">Instant exchange between ecosystem tokens.</p>
-        <div class="card" style="max-width:600px; margin:40px auto;">
-            <h2>Coming Soon</h2>
-            <p>Detailed swap interface is under development. Check back later.</p>
-        </div>
+        <p class="subtitle">Instant exchange between all Ecosystem 123 tokens across Solana, BSC, and Ethereum.</p>
     </main>
+
+    <section class="grid-section">
+        <!-- Solana Swaps -->
+        <div class="card">
+            <h2>☀️ Solana Ecosystem</h2>
+            <p>Swap €11, €12, $EXITS, €ECO using <strong>Jupiter</strong> — the leading DEX aggregator on Solana.</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Steps: Connect wallet → Select token → Enter amount → Review route → Swap. Slippage is auto-optimized [citation:6][citation:12].</p>
+            <a href="https://jup.ag/swap" target="_blank" class="btn-neon">Swap on Jupiter →</a>
+        </div>
+        <div class="card">
+            <h2>☀️ Solana (Alternative)</h2>
+            <p>Use <strong>Raydium</strong> for direct pool swaps with advanced routing and priority fees.</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Raydium routes across CLMM/CPMM pools for best output [citation:7][citation:13].</p>
+            <a href="https://raydium.io/swap/" target="_blank" class="btn-neon">Swap on Raydium →</a>
+        </div>
+
+        <!-- BSC Swaps -->
+        <div class="card">
+            <h2>🟡 BSC Ecosystem</h2>
+            <p>Swap SIX (€6), SEVEN (€7), NINE (€9), SIXTY (€60) on <strong>PancakeSwap</strong>.</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">PancakeSwap Smart Router finds optimal path across V2/V3/StableSwap pools [citation:4][citation:11].</p>
+            <a href="https://pancakeswap.finance/swap" target="_blank" class="btn-neon">Swap on PancakeSwap →</a>
+        </div>
+        <div class="card">
+            <h2>🟡 BSC (Alternative)</h2>
+            <p>Use <strong>1inch</strong> for aggregated liquidity across multiple BSC DEXs.</p>
+            <a href="https://app.1inch.io/#/56/simple/swap" target="_blank" class="btn-neon">Swap on 1inch →</a>
+        </div>
+
+        <!-- Ethereum Swaps -->
+        <div class="card">
+            <h2>🔷 Ethereum Ecosystem</h2>
+            <p>Swap TEN (€10), FORTY (€40) on <strong>Uniswap</strong> — the largest DEX on Ethereum.</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Always verify contract addresses. Use Permit2 for cheaper approvals [citation:2][citation:15].</p>
+            <a href="https://app.uniswap.org/#/swap" target="_blank" class="btn-neon">Swap on Uniswap →</a>
+        </div>
+        <div class="card">
+            <h2>🔷 Ethereum (€TEN Direct)</h2>
+            <p>Direct link to swap for €TEN (€10).</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:8px;">Contract: 0x8Aa3...2030</p>
+            <a href="https://app.uniswap.org/#/swap?outputCurrency=0x8Aa3B802A341B91fdfae3B51E1810a0f38B52030" target="_blank" class="btn-neon">Swap for €TEN →</a>
+        </div>
+
+        <!-- Cross-chain / Bridge -->
+        <div class="card">
+            <h2>🌉 Cross-Chain Bridge</h2>
+            <p>Move assets between Solana, BSC, and Ethereum using <strong>Jupiter Bridge</strong> or <strong>Wormhole</strong>.</p>
+            <a href="https://jup.ag/bridge" target="_blank" class="btn-neon">Jupiter Bridge →</a>
+            <a href="https://wormhole.com/" target="_blank" class="btn-neon btn-gold" style="margin-top:8px;">Wormhole →</a>
+        </div>
+    </section>
+
+    <footer><p>© 2026 Ecosystem 123. All links lead to real DEX platforms.</p></footer>
     <script>
         const toggleBtn = document.getElementById('theme-toggle');
         const savedTheme = localStorage.getItem('theme');
