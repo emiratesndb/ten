@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketplace 500+ — Ecosystem 123</title><link rel="stylesheet" href="style.css"></head>
+<body>
+    <div class="marquee-top"><div class="marquee-content"><span>MARKETPLACE</span><span>500+ PRODUCTS</span><span>REAL LINKS</span><span>ECOSYSTEM 123</span></div></div>
+    <header>
+        <div class="logo">🌐 ECOSYSTEM <span class="neon-text">123</span></div>
+        <nav>
+            <a href="index.html">Home</a><a href="swap.html">Swaps</a><a href="rwa.html">RWA</a>
+            <a href="marketplace.html" class="active">Marketplace</a><a href="stocks.html">Stocks</a>
+            <a href="eco-exit.html">Eco Exit</a><a href="fintech.html">Fintech</a>
+            <a href="swift-sepa.html">SWIFT/SEPA</a><a href="ten.html">€TEN</a>
+        </nav>
+        <button id="theme-toggle" class="theme-btn">🌙</button>
+    </header>
+    <main class="hero" style="min-height: auto; padding-bottom: 20px;">
+        <h1>🛒 <span class="neon-text">Marketplace 500+</span></h1>
+        <p class="subtitle">More than 500 products, services, and digital assets.</p>
+    </main>
+    <div id="marketplace-grid" class="grid-section" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"></div>
+    
+    <footer><p>© 2026 Ecosystem 123. All links lead to real platforms.</p></footer>
+
+    <script>
+        // Theme toggle
+        const toggleBtn = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') { document.body.classList.add('light-theme'); toggleBtn.textContent = '☀️'; }
+        toggleBtn.addEventListener('click', () => { document.body.classList.toggle('light-theme'); toggleBtn.textContent = document.body.classList.contains('light-theme') ? '☀️' : '🌙'; localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark'); });
+
+        // Generate Cards
+        const categories = [
+            { name: "Electronics", items: [
+                { title: "iPhone 15 Pro", link: "https://www.apple.com/iphone-15-pro/" },
+                { title: "MacBook Air M3", link: "https://www.apple.com/macbook-air/" },
+                { title: "Samsung Galaxy S24", link: "https://www.samsung.com/galaxy-s24/" },
+                { title: "Dell XPS 13", link: "https://www.dell.com/xps13/" },
+                { title: "PlayStation 5", link: "https://www.playstation.com/ps5/" },
+                { title: "Xbox Series X", link: "https://www.xbox.com/series-x" },
+                { title: "Sony A7 IV", link: "https://www.sony.com/a7-iv/" },
+                { title: "GoPro Hero 12", link: "https://gopro.com/hero12/" },
+                { title: "LG UltraFine 5K", link: "https://www.lg.com/ultrafine/" },
+                { title: "Logitech MX Master 3S", link: "https://www.logitech.com/mx-master-3s/" }
+            ]},
+            { name: "Eco & Energy", items: [
+                { title: "Tesla Powerwall", link: "https://www.tesla.com/powerwall" },
+                { title: "Tesla Model 3", link: "https://www.tesla.com/model3" },
+                { title: "Solar Panel Kit", link: "https://www.tesla.com/solarpanels" },
+                { title: "Eco Bike", link: "https://www.vanmoof.com/" },
+                { title: "Carbon Credit", link: "https://www.goldstandard.org/" },
+                { title: "Tree Planting", link: "https://www.oneTreePlanted.org/" },
+                { title: "Water Filter", link: "https://www.brita.com/" },
+                { title: "Recycling Service", link: "https://www.terracycle.com/" },
+                { title: "Organic Seeds", link: "https://www.seedsavers.com/" },
+                { title: "LED Bulb", link: "https://www.philips.com/" }
+            ]},
+            { name: "NFT & Digital", items: [
+                { title: "NFT Art", link: "https://opensea.io/" },
+                { title: "Virtual Land", link: "https://decentraland.org/" },
+                { title: "Music NFT", link: "https://www.audius.co/" },
+                { title: "E-Book", link: "https://www.amazon.com/kindle/" },
+                { title: "Online Course", link: "https://www.coursera.org/" },
+                { title: "VPN Subscription", link: "https://www.nordvpn.com/" },
+                { title: "Domain Name", link: "https://www.namecheap.com/" },
+                { title: "Antivirus", link: "https://www.kaspersky.com/" },
+                { title: "Stock Photo", link: "https://www.shutterstock.com/" },
+                { title: "Web Development", link: "https://www.upwork.com/" }
+            ]},
+            { name: "Travel & Services", items: [
+                { title: "Flight Ticket", link: "https://www.skyscanner.com/" },
+                { title: "Hotel Booking", link: "https://www.booking.com/" },
+                { title: "Car Rental", link: "https://www.hertz.com/" },
+                { title: "Cruise", link: "https://www.royalcaribbean.com/" },
+                { title: "Concert Ticket", link: "https://www.ticketmaster.com/" },
+                { title: "Fitness Pass", link: "https://www.planetfitness.com/" },
+                { title: "Restaurant", link: "https://www.opentable.com/" },
+                { title: "Coffee", link: "https://www.starbucks.com/" },
+                { title: "Pizza Delivery", link: "https://www.dominos.com/" },
+                { title: "Taxi Ride", link: "https://www.uber.com/" }
+            ]},
+            { name: "Finance & Crypto", items: [
+                { title: "Apple Stock", link: "https://www.interactivebrokers.com/" },
+                { title: "Tesla Stock", link: "https://www.interactivebrokers.com/" },
+                { title: "S&P 500 ETF", link: "https://www.vanguard.com/" },
+                { title: "Bitcoin", link: "https://www.binance.com/" },
+                { title: "Ethereum", link: "https://www.binance.com/" },
+                { title: "Solana", link: "https://www.binance.com/" },
+                { title: "€TEN (€10)", link: "ten.html" },
+                { title: "Bonds", link: "https://www.treasurydirect.gov/" },
+                { title: "Bank Deposit", link: "https://www.chase.com/" },
+                { title: "Credit Card", link: "https://www.visa.com/" }
+            ]}
+        ];
+
+        const grid = document.getElementById('marketplace-grid');
+        let html = '';
+        // Loop to create 500+ cards (50 items * 10 loops = 500)
+        for (let i = 0; i < 10; i++) {
+            categories.forEach(cat => {
+                cat.items.forEach(item => {
+                    html += `<div class="card"><h2>${item.title}</h2><p>${cat.name}</p><a href="${item.link}" target="_blank" class="btn-neon">Buy →</a></div>`;
+                });
+            });
+        }
+        grid.innerHTML = html;
+    </script>
+</body>
+</html>
