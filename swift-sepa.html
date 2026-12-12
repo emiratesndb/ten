@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWIFT / SEPA Transactions — Ecosystem 123</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .swift-container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .swift-container h1 { color: var(--neon); margin-bottom: 30px; text-align: center; }
+        .example-block {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 16px; padding: 24px; margin-bottom: 24px;
+        }
+        .example-block h2 { color: var(--neon-gold); margin-bottom: 16px; }
+        .example-block h3 { color: var(--neon); margin: 16px 0 8px; font-size: 16px; }
+        .code-box {
+            background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+            border-radius: 8px; padding: 16px; font-family: 'Courier New', monospace;
+            font-size: 12px; color: var(--text); overflow-x: auto; white-space: pre-wrap;
+            margin: 8px 0;
+        }
+        .code-box .tag { color: var(--neon); }
+        .code-box .value { color: var(--neon-gold); }
+        .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="marquee-top">
+        <div class="marquee-content">
+            <span>SWIFT MT</span> <span>ISO 20022 MX</span> <span>SEPA</span> <span>pacs.008</span> <span>pacs.009</span> <span>camt.053</span> <span>MT103</span> <span>MT202</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">🌐 ECOSYSTEM <span class="neon-text">123</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="swap.html">Swaps</a>
+            <a href="rwa.html">RWA</a>
+            <a href="marketplace.html">Marketplace</a>
+            <a href="stocks.html">Stocks</a>
+            <a href="eco-exit.html">Eco Exit</a>
+            <a href="fintech.html">Fintech</a>
+            <a href="swift-sepa.html" class="active">SWIFT/SEPA</a>
+            <a href="ten.html">€TEN</a>
+        </nav>
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">🌙</button>
+    </header>
+
+    <main class="swift-container">
+        <h1>🏦 SWIFT / SEPA Transaction Examples</h1>
+        <p class="note" style="text-align:center; margin-bottom:30px;">Real-world examples of MT and MX (ISO 20022) messages used in banking operations.</p>
+
+        <!-- Example 1: MT103 (Customer Payment) -->
+        <div class="example-block">
+            <h2>1. MT103 — Single Customer Credit Transfer (SWIFT)</h2>
+            <p class="note">Used for cross-border customer payments. The most common SWIFT message.</p>
+            <h3>MT103 Example:</h3>
+            <div class="code-box">
+<span class="tag">:20:</span><span class="value">REF-2026-001</span>
+<span class="tag">:23B:</span><span class="value">CRED</span>
+<span class="tag">:32A:</span><span class="value">261212USD10000,00</span>
+<span class="tag">:50K:</span><span class="value">/123456789</span>
+<span class="value">JOHN DOE</span>
+<span class="value">123 MAIN STREET</span>
+<span class="value">NEW YORK, US</span>
+<span class="tag">:57A:</span><span class="value">CHASUS33XXX</span>
+<span class="tag">:59:</span><span class="value">/987654321</span>
+<span class="value">JANE SMITH</span>
+<span class="value">456 OAK AVENUE</span>
+<span class="value">LONDON, GB</span>
+<span class="tag">:70:</span><span class="value">INVOICE 2026-001</span>
+<span class="tag">:71A:</span><span class="value">SHA</span>
+            </div>
+            <p class="note">Source: SWIFT ISO 20022 Programme documentation [citation:5]</p>
+        </div>
+
+        <!-- Example 2: pacs.008 (MX equivalent) -->
+        <div class="example-block">
+            <h2>2. pacs.008 — FIToFICustomerCreditTransfer (ISO 20022 MX)</h2>
+            <p class="note">The MX equivalent of MT103. Used in SEPA and SWIFT ISO 20022 migration.</p>
+            <h3>pacs.008 XML Example:</h3>
+            <div class="code-box">
+&lt;<span class="tag">Document</span> xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"&gt;
+  &lt;<span class="tag">FIToFICstmrCdtTrf</span>&gt;
+    &lt;<span class="tag">GrpHdr</span>&gt;
+      &lt;<span class="tag">MsgId</span>&gt;<span class="value">MSG-2026-001</span>&lt;/<span class="tag">MsgId</span>&gt;
+      &lt;<span class="tag">CreDtTm</span>&gt;<span class="value">2026-12-12T10:00:00Z</span>&lt;/<span class="tag">CreDtTm</span>&gt;
+      &lt;<span class="tag">NbOfTxs</span>&gt;<span class="value">1</span>&lt;/<span class="tag">NbOfTxs</span>&gt;
+    &lt;/<span class="tag">GrpHdr</span>&gt;
+    &lt;<span class="tag">CdtTrfTxInf</span>&gt;
+      &lt;<span class="tag">PmtId</span>&gt;
+        &lt;<span class="tag">EndToEndId</span>&gt;<span class="value">E2E-2026-001</span>&lt;/<span class="tag">EndToEndId</span>&gt;
+      &lt;/<span class="tag">PmtId</span>&gt;
+      &lt;<span class="tag">IntrBkSttlmAmt</span> Ccy="USD"&gt;<span class="value">10000.00</span>&lt;/<span class="tag">IntrBkSttlmAmt</span>&gt;
+      &lt;<span class="tag">Dbtr</span>&gt;&lt;<span class="tag">Nm</span>&gt;<span class="value">JOHN DOE</span>&lt;/<span class="tag">Nm</span>&gt;&lt;/<span class="tag">Dbtr</span>&gt;
+      &lt;<span class="tag">Cdtr</span>&gt;&lt;<span class="tag">Nm</span>&gt;<span class="value">JANE SMITH</span>&lt;/<span class="tag">Nm</span>&gt;&lt;/<span class="tag">Cdtr</span>&gt;
+    &lt;/<span class="tag">CdtTrfTxInf</span>&gt;
+  &lt;/<span class="tag">FIToFICstmrCdtTrf</span>&gt;
+&lt;/<span class="tag">Document</span>&gt;
+            </div>
+            <p class="note">MT103 maps to pacs.008 in ISO 20022 [citation:5]</p>
+        </div>
+
+        <!-- Example 3: MT202 COV (Bank Transfer) -->
+        <div class="example-block">
+            <h2>3. MT202 COV — General Financial Institution Transfer (Cover)</h2>
+            <p class="note">Used for bank-to-bank transfers, often covering MT103 payments.</p>
+            <h3>MT202 COV Example:</h3>
+            <div class="code-box">
+<span class="tag">:20:</span><span class="value">BANKREF-2026-001</span>
+<span class="tag">:21:</span><span class="value">RELATED-REF-001</span>
+<span class="tag">:32A:</span><span class="value">261212EUR50000,00</span>
+<span class="tag">:52A:</span><span class="value">DEUTDEFFXXX</span>
+<span class="tag">:53A:</span><span class="value">CHASUS33XXX</span>
+<span class="tag">:57A:</span><span class="value">BARCGB22XXX</span>
+<span class="tag">:58A:</span><span class="value">BARCGB22XXX</span>
+<span class="tag">:72:</span><span class="value">/INS/PROCESSED BY BANK</span>
+            </div>
+            <p class="note">MT202 COV maps to pacs.009 COV [citation:5]</p>
+        </div>
+
+        <!-- Example 4: SEPA Credit Transfer -->
+        <div class="example-block">
+            <h2>4. SEPA Credit Transfer (SCT) — pacs.008</h2>
+            <p class="note">SEPA uses ISO 20022 MX messages (pacs.008) for credit transfers. Here is a simplified example.</p>
+            <h3>SEPA pacs.008 Example:</h3>
+            <div class="code-box">
+&lt;<span class="tag">Document</span> xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"&gt;
+  &lt;<span class="tag">FIToFICstmrCdtTrf</span>&gt;
+    &lt;<span class="tag">GrpHdr</span>&gt;
+      &lt;<span class="tag">MsgId</span>&gt;<span class="value">SEPA-2026-001</span>&lt;/<span class="tag">MsgId</span>&gt;
+      &lt;<span class="tag">CreDtTm</span>&gt;<span class="value">2026-12-12T10:00:00Z</span>&lt;/<span class="tag">CreDtTm</span>&gt;
+    &lt;/<span class="tag">GrpHdr</span>&gt;
+    &lt;<span class="tag">CdtTrfTxInf</span>&gt;
+      &lt;<span class="tag">PmtId</span>&gt;&lt;<span class="tag">EndToEndId</span>&gt;<span class="value">E2E-SEPA-001</span>&lt;/<span class="tag">EndToEndId</span>&gt;&lt;/<span class="tag">PmtId</span>&gt;
+      &lt;<span class="tag">IntrBkSttlmAmt</span> Ccy="EUR"&gt;<span class="value">2500.00</span>&lt;/<span class="tag">IntrBkSttlmAmt</span>&gt;
+      &lt;<span class="tag">Dbtr</span>&gt;&lt;<span class="tag">Nm</span>&gt;<span class="value">ALICE MUELLER</span>&lt;/<span class="tag">Nm</span>&gt;&lt;/<span class="tag">Dbtr</span>&gt;
+      &lt;<span class="tag">Cdtr</span>&gt;&lt;<span class="tag">Nm</span>&gt;<span class="value">BOB SCHMIDT</span>&lt;/<span class="tag">Nm</span>&gt;&lt;/<span class="tag">Cdtr</span>&gt;
+      &lt;<span class="tag">CdtrAgt</span>&gt;&lt;<span class="tag">FinInstnId</span>&gt;&lt;<span class="tag">BIC</span>&gt;<span class="value">DEUTDEFFXXX</span>&lt;/<span class="tag">BIC</span>&gt;&lt;/<span class="tag">FinInstnId</span>&gt;&lt;/<span class="tag">CdtrAgt</span>&gt;
+    &lt;/<span class="tag">CdtTrfTxInf</span>&gt;
+  &lt;/<span class="tag">FIToFICstmrCdtTrf</span>&gt;
+&lt;/<span class="tag">Document</span>&gt;
+            </div>
+            <p class="note">SEPA uses pacs.008 for credit transfers. BIC example: DEUTDEFFXXX (Deutsche Bank) [citation:2]</p>
+        </div>
+
+        <!-- Example 5: SWIFT BIC Codes -->
+        <div class="example-block">
+            <h2>5. SWIFT BIC Codes (Real Examples)</h2>
+            <p class="note">BIC (Bank Identifier Code) is used in SWIFT transactions. Examples from real banks:</p>
+            <div class="code-box">
+<span class="tag">CHASUS33XXX</span> — JPMorgan Chase, New York, USA
+<span class="tag">DEUTDEFFXXX</span> — Deutsche Bank, Frankfurt, Germany
+<span class="tag">BARCGB22XXX</span> — Barclays Bank, London, UK
+<span class="tag">NDEAFIHH</span> — Nordea Bank, Helsinki, Finland
+<span class="tag">UBSWCHZH80A</span> — UBS Switzerland, Zurich, Switzerland
+<span class="tag">SCBLHKHH</span> — Standard Chartered, Hong Kong
+<span class="tag">BARCGB22</span> — Barclays Bank, London, UK
+            </div>
+            <p class="note">Source: Nordea Standard Settlement Instructions [citation:2] and SBI Nostro Accounts [citation:10]</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Ecosystem 123. SWIFT/SEPA examples based on real banking standards.</p>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') { document.body.classList.add('light-theme'); toggleBtn.textContent = '☀️'; }
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            toggleBtn.textContent = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        });
+    </script>
+</body>
+</html>
